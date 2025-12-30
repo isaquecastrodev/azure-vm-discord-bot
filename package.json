@@ -1,0 +1,33 @@
+{
+  "name": "azure-vm-discord-bot",
+  "version": "1.0.0",
+  "description": "Bot Discord para gerenciar VMs da Azure para loja",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test-azure": "node test-vm-sizes.js",
+    "pm2:start": "pm2 start ecosystem.config.js --env production",
+    "pm2:stop": "pm2 stop azure-vm-discord-bot",
+    "pm2:restart": "pm2 restart azure-vm-discord-bot",
+    "pm2:logs": "pm2 logs azure-vm-discord-bot",
+    "docker:build": "docker build -t azure-vm-bot .",
+    "docker:run": "docker-compose up -d",
+    "docker:stop": "docker-compose down",
+    "docker:logs": "docker-compose logs -f"
+  },
+  "dependencies": {
+    "discord.js": "^14.14.1",
+    "@azure/arm-compute": "^21.1.0",
+    "@azure/arm-network": "^21.1.0",
+    "@azure/identity": "^4.0.1",
+    "dotenv": "^16.3.1",
+    "node-cron": "^3.0.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "keywords": ["discord", "bot", "azure", "vm", "loja"],
+  "author": "Sua Loja",
+  "license": "MIT"
+}
